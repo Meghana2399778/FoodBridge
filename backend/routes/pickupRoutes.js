@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { protect, authorize } from "../middleware/authMiddleware.js";
+import { requireApprovedNgo } from "../middleware/ngoApprovalMiddleware.js";
+import { createPickup, listPickups, updatePickupStatus } from "../controllers/pickupController.js";
+const router = Router();
+router.use(protect);
+router.get("/", authorize("ngo", "donor", "admin"), requireApprovedNgo, listPickups);
+router.post("/", authorize("ngo"), requireApprovedNgo, createPickup);
+router.patch("/:id/status", authorize("ngo"), requireApprovedNgo, updatePickupStatus);
+export default router;

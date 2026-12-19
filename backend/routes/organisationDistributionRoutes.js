@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { protect, authorize } from "../middleware/authMiddleware.js";
+import { requireApprovedNgo } from "../middleware/ngoApprovalMiddleware.js";
+import { listRecipients, myDistributions, confirmReceipt } from "../controllers/organisationDistributionController.js";
+const router = Router();
+router.use(protect);
+router.get("/recipients", authorize("ngo", "admin"), requireApprovedNgo, listRecipients);
+router.get("/mine", authorize("organisation"), myDistributions);
+router.patch("/:donationId/:distributionId/confirm", authorize("organisation"), confirmReceipt);
+export default router;

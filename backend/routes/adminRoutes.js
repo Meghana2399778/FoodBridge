@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { protect, authorize } from "../middleware/authMiddleware.js";
+import { listUsers, listNgos, reviewOrganization, verifyOrganization, setUserActive } from "../controllers/adminController.js";
+const router = Router();
+router.use(protect, authorize("admin"));
+router.get("/users", listUsers);
+router.get("/organizations", listNgos);
+router.patch("/organizations/:id/review", reviewOrganization);
+router.patch("/organizations/:id/verify", verifyOrganization);
+router.patch("/users/:id/active", setUserActive);
+export default router;

@@ -1,0 +1,12 @@
+﻿import { Router } from "express";
+import { protect, authorize } from "../middleware/authMiddleware.js";
+import { createDonation, listDonations, getDonation, updateDonation, cancelDonation, myDonations, listExpiryAlerts } from "../controllers/donationController.js";
+const router = Router();
+router.get("/", listDonations);
+router.get("/mine", protect, authorize("donor"), myDonations);
+router.get("/alerts/expiring", protect, listExpiryAlerts);
+router.post("/", protect, authorize("donor"), createDonation);
+router.get("/:id", getDonation);
+router.patch("/:id", protect, authorize("donor"), updateDonation);
+router.delete("/:id", protect, authorize("donor"), cancelDonation);
+export default router;
